@@ -1,18 +1,16 @@
 Summary:	Atmel USB DFU programmer
 Summary(pl.UTF-8):	Programator DFU dla układów Atmela z USB
 Name:		dfu-programmer
-Version:	0.7.2
-Release:	3
+Version:	1.1.0
+Release:	1
 License:	GPL v2+
 Group:		Applications/System
-Source0:	http://downloads.sourceforge.net/dfu-programmer/%{name}-%{version}.tar.gz
-# Source0-md5:	98641b0a7cf1cc8c8be3584d5552f6d8
-URL:		http://dfu-programmer.sourceforge.net/
+Source0:	https://github.com/dfu-programmer/dfu-programmer/releases/download/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	cd836f7f77f182dc4c4c513565de9527
+URL:		https://dfu-programmer.github.io/
 BuildRequires:	autoconf >= 2.59
 BuildRequires:	automake
 BuildRequires:	libusb-devel >= 1.0.0
-BuildRequires:	pkgconfig >= 1:0.9.0
-Requires:	libusb >= 1.0.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -39,7 +37,6 @@ standardowe programy do DFU nie działają poprawnie z układami Atmela.
 %{__autoconf}
 %{__autoheader}
 %{__automake}
-CFLAGS="%{rpmcppflags} %{rpmcflags} -std=gnu89" \
 %configure
 %{__make}
 
@@ -54,6 +51,6 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS ChangeLog NEWS README
+%doc AUTHORS NEWS README.md
 %attr(755,root,root) %{_bindir}/dfu-programmer
 %{_mandir}/man1/dfu-programmer.1*
